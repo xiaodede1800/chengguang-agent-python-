@@ -1,6 +1,8 @@
 import io
 
+import urllib3
 from minio import  Minio
+from urllib3.util import Retry
 
 from src.core.config import get_settings
 from loguru import logger
@@ -9,12 +11,22 @@ from loguru import logger
 # 获取配置
 settings = get_settings()
 
+# MinIO SDK 默认连接/读取超时长达 5 分钟且重试 5 次，
+# 本地未启动 MinIO 时会让应用启动长时间挂起。这里改为快速失败：
+# 连接超时 2 秒、不重试，探测失败后由启动流程给出提示并继续运行。
+_http_client = urllib3.PoolManager(
+    timeout=urllib3.Timeout(connect=2, read=3),
+    maxsize=10,
+    retries=Retry(total=0, backoff_factor=0),
+)
+
 # 创建 MinIO 客户端
 _minio_client = Minio(
     settings.MINIO_ENDPOINT,
     access_key=settings.MINIO_ACCESS_KEY,
     secret_key=settings.MINIO_SECRET_KEY,
     secure=settings.MINIO_SECURE,
+    http_client=_http_client,
 )
 
 # 暴露 MinIO 客户端实例

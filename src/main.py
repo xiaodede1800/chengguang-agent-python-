@@ -1,6 +1,8 @@
 from fastapi import FastAPI
 from starlette.middleware.cors import CORSMiddleware
 
+import asyncio
+
 from src.infra.minio_client import ensure_bucket_exists
 from src.core.config import get_settings
 from src.middlewares.logging import LoggingMiddleware
@@ -31,9 +33,13 @@ async def lifespan(app: FastAPI):
     settings = get_settings()
     logger.info(f"{settings.APP_NAME} 启动.. | 使用环境： {settings.APP_ENV}")
     # 应用启动时执行
-    # 确保 MinIO 桶的存在
+    # 确保 MinIO 桶的存在；本地未部署 MinIO 时快速失败，不阻塞应用启动
     try:
-        ensure_bucket_exists()
+        await asyncio.wait_for(
+            asyncio.to_thread(ensure_bucket_exists), timeout=5
+        )
+    except asyncio.TimeoutError:
+        logger.warning("MinIO 连接超时，跳过桶检查；文件上传功能将无法使用")
     except Exception as e:
         logger.error(f"minio 桶创建失败，文件上传功能将无法使用：{e}")
 
