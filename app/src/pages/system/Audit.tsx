@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Download, Filter } from 'lucide-react';
+import { Download } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
@@ -36,7 +36,7 @@ export default function SystemAudit() {
   const loadLogs = async () => {
     try {
       setLoading(true);
-      const params: any = { pageSize: 50 };
+      const params: Record<string, unknown> = { pageSize: 50 };
       if (action !== 'all') params.action = action;
       
       const response = await systemService.getAuditLogs(params);

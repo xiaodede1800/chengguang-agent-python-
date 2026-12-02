@@ -60,6 +60,7 @@ export const mockSystemService = {
       role: data.role || 'viewer',
       status: 'active',
       department: data.department || '',
+      lastLoginAt: new Date().toISOString(),
       createdAt: new Date().toISOString(),
     };
     return newUser;
@@ -70,7 +71,7 @@ export const mockSystemService = {
     return { ...user, ...data };
   },
 
-  async deleteUser(id: string): Promise<void> {
+  async deleteUser(_id: string): Promise<void> {
     await new Promise((resolve) => setTimeout(resolve, 500));
   },
 
@@ -120,7 +121,7 @@ export const mockSystemService = {
     return { ...role, ...data, updatedAt: new Date().toISOString() };
   },
 
-  async deleteRole(id: string): Promise<void> {
+  async deleteRole(_id: string): Promise<void> {
     await new Promise((resolve) => setTimeout(resolve, 500));
   },
 
@@ -164,7 +165,7 @@ export const mockSystemService = {
     return newKey;
   },
 
-  async deleteApiKey(id: string): Promise<void> {
+  async deleteApiKey(_id: string): Promise<void> {
     await new Promise((resolve) => setTimeout(resolve, 500));
   },
 
@@ -218,11 +219,11 @@ export const mockSystemService = {
     return filtered;
   },
 
-  async acknowledgeAlert(id: string): Promise<void> {
+  async acknowledgeAlert(_id: string): Promise<void> {
     await new Promise((resolve) => setTimeout(resolve, 500));
   },
 
-  async resolveAlert(id: string): Promise<void> {
+  async resolveAlert(_id: string): Promise<void> {
     await new Promise((resolve) => setTimeout(resolve, 500));
   },
 
@@ -267,7 +268,7 @@ export const mockSystemService = {
     return { ...perm, ...data };
   },
 
-  async deletePermission(id: string): Promise<void> {
+  async deletePermission(_id: string): Promise<void> {
     await new Promise(r => setTimeout(r, 300));
   },
 };

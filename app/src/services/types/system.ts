@@ -4,21 +4,24 @@ export interface User {
   name: string
   email: string
   avatar?: string
-  roleId: string
-  roleName: string
-  status: 'active' | 'disabled'
+  roleId?: string
+  roleName?: string
+  role?: string
+  department?: string
+  status: 'active' | 'disabled' | 'inactive'
   lastLoginAt: string
   createdAt: string
-  updatedAt: string
+  updatedAt?: string
 }
 
 export interface Role {
   id: string
   name: string
+  displayName?: string
   description: string
-  permissions: Permission[]
+  permissions: Array<Permission | string>
   userCount: number
-  isSystem: boolean
+  isSystem?: boolean
   createdAt: string
   updatedAt: string
 }
@@ -32,11 +35,13 @@ export interface ApiKey {
   id: string
   name: string
   key: string
-  permissions: 'all' | 'readonly' | 'agent_only'
+  permissions: 'all' | 'readonly' | 'agent_only' | string[]
   status: 'active' | 'disabled' | 'expired'
   rateLimit: number
-  callCount: number
-  lastUsedAt: string
+  usageCount: number
+  callCount?: number
+  lastUsedAt?: string
+  expiresAt?: string
   createdBy: string
   createdAt: string
 }
@@ -44,14 +49,22 @@ export interface ApiKey {
 export interface AuditLog {
   id: string
   userId: string
-  username: string
-  action: 'create' | 'update' | 'delete' | 'publish' | 'login' | 'logout' | 'config' | 'upload'
-  module: 'agent' | 'model' | 'prompt' | 'knowledge' | 'tool' | 'system' | 'user'
+  username?: string
+  userName: string
+  action: string
+  module: string
   targetId?: string
   targetName?: string
+  resource?: string
+  resourceName?: string
+  details?: Record<string, unknown>
   detail: string
+  ip?: string
   ipAddress: string
-  createdAt: string
+  userAgent?: string
+  status: string
+  timestamp: string
+  createdAt?: string
 }
 
 export interface AlertRule {

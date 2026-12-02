@@ -24,8 +24,22 @@ class ApiClient {
   private async handleResponse<T>(res: Response): Promise<T> {
     if (res.status === 401) {
       tokenStorage.remove()
-      window.location.href = '/login'
-      throw new Error('Unauthorized')
+      localStorage.removeItem('user')
+      if (window.location.pathname !== '/login') {
+        window.location.href = '/login'
+      }
+      throw new Error('登录已过期，请重新登录')
+    }
+    if (res.status === 403) {
+      let message = '无权限执行该操作'
+      try {
+        const json = (await res.json()) as { message?: string }
+        if (json.message) message = json.message
+      } catch {
+        // 403 响应可能没有 JSON body
+      }
+      window.dispatchEvent(new CustomEvent('permission-denied'))
+      throw new Error(message)
     }
     if (!res.ok) throw new Error(`API Error: ${res.status}`)
     const json = await res.json()
@@ -47,6 +61,32 @@ class ApiClient {
     }
     const res = await fetch(url.toString(), { headers: this.getHeaders() })
     return this.handleResponse<T>(res)
+  }
+
+  async getBlob(path: string, options?: { params?: Record<string, unknown> }): Promise<Blob> {
+    const url = new URL(`${this.baseUrl}${path}`)
+    if (options?.params) {
+      Object.entries(options.params).forEach(([key, value]) => {
+        if (value !== undefined && value !== null) {
+          url.searchParams.set(key, String(value))
+        }
+      })
+    }
+    const res = await fetch(url.toString(), { headers: this.getHeaders() })
+    if (res.status === 401) {
+      tokenStorage.remove()
+      localStorage.removeItem('user')
+      if (window.location.pathname !== '/login') {
+        window.location.href = '/login'
+      }
+      throw new Error('登录已过期，请重新登录')
+    }
+    if (res.status === 403) {
+      window.dispatchEvent(new CustomEvent('permission-denied'))
+      throw new Error('无权限执行该操作')
+    }
+    if (!res.ok) throw new Error(`API Error: ${res.status}`)
+    return res.blob()
   }
 
   async post<T>(path: string, body?: unknown): Promise<T> {

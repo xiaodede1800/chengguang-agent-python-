@@ -1,4 +1,6 @@
 import { apiClient } from './client'
+import type { ApiKey, AuditLog, SystemAlert, SystemSettings } from '../types/system'
+import type { PaginatedResponse } from '../types/common'
 
 // ---- 后端真实类型 ----
 export interface BackendUser {
@@ -108,5 +110,38 @@ export const apiSystemService = {
 
   async deletePermission(id: number): Promise<void> {
     return apiClient.delete(`/permissions/${id}`)
+  },
+
+  // ---- 系统扩展（与 Mock 服务保持同一接口，后端实现后可替换） ----
+  async getApiKeys(params?: Record<string, unknown>): Promise<PaginatedResponse<ApiKey>> {
+    return apiClient.get('/system/api-keys', { params })
+  },
+
+  async deleteApiKey(id: string): Promise<void> {
+    return apiClient.delete(`/system/api-keys/${id}`)
+  },
+
+  async getAuditLogs(params?: Record<string, unknown>): Promise<PaginatedResponse<AuditLog>> {
+    return apiClient.get('/system/audit', { params })
+  },
+
+  async getSystemAlerts(params?: Record<string, unknown>): Promise<SystemAlert[]> {
+    return apiClient.get('/system/alerts', { params })
+  },
+
+  async acknowledgeAlert(id: string): Promise<void> {
+    return apiClient.put(`/system/alerts/${id}/acknowledge`)
+  },
+
+  async resolveAlert(id: string): Promise<void> {
+    return apiClient.put(`/system/alerts/${id}/resolve`)
+  },
+
+  async getSettings(): Promise<SystemSettings> {
+    return apiClient.get('/system/settings')
+  },
+
+  async updateSettings(data: Partial<SystemSettings>): Promise<SystemSettings> {
+    return apiClient.put('/system/settings', data)
   },
 }

@@ -202,6 +202,9 @@ export const mockAuditLogs: AuditLog[] = [
     userAgent: 'Mozilla/5.0',
     status: 'success',
     timestamp: '2024-02-07T10:30:00Z',
+    module: 'agent',
+    detail: '创建 Agent「新建智能助手」',
+    ipAddress: '192.168.1.100',
   },
   {
     id: 'log-002',
@@ -215,6 +218,9 @@ export const mockAuditLogs: AuditLog[] = [
     userAgent: 'Mozilla/5.0',
     status: 'success',
     timestamp: '2024-02-07T09:15:00Z',
+    module: 'knowledge',
+    detail: '上传文档「API文档v2.0.pdf」',
+    ipAddress: '192.168.1.101',
   },
   {
     id: 'log-003',
@@ -228,6 +234,9 @@ export const mockAuditLogs: AuditLog[] = [
     userAgent: 'Mozilla/5.0',
     status: 'success',
     timestamp: '2024-02-07T08:45:00Z',
+    module: 'user',
+    detail: '用户登录',
+    ipAddress: '192.168.1.102',
   },
   {
     id: 'log-004',
@@ -241,6 +250,9 @@ export const mockAuditLogs: AuditLog[] = [
     userAgent: 'Mozilla/5.0',
     status: 'success',
     timestamp: '2024-02-06T16:30:00Z',
+    module: 'agent',
+    detail: '删除 Agent「旧版助手」',
+    ipAddress: '192.168.1.103',
   },
   {
     id: 'log-005',
@@ -254,6 +266,9 @@ export const mockAuditLogs: AuditLog[] = [
     userAgent: 'Mozilla/5.0',
     status: 'success',
     timestamp: '2024-02-06T15:20:00Z',
+    module: 'system',
+    detail: '创建 API 密钥「新API密钥」',
+    ipAddress: '192.168.1.101',
   },
 ];
 
@@ -303,55 +318,15 @@ export const mockSystemAlerts: SystemAlert[] = [
 
 // 系统设置Mock数据
 export const mockSystemSettings: SystemSettings = {
-  basic: {
-    siteName: '辰光Agent平台',
-    siteUrl: 'https://agent.example.com',
-    logo: '/logo.png',
-    favicon: '/favicon.ico',
-    timezone: 'Asia/Shanghai',
-    language: 'zh-CN',
-  },
-  security: {
-    passwordMinLength: 8,
-    passwordRequireUppercase: true,
-    passwordRequireNumber: true,
-    passwordRequireSpecial: true,
-    sessionTimeout: 7200,
-    maxLoginAttempts: 5,
-    lockoutDuration: 1800,
-    enableTwoFactor: false,
-  },
-  notification: {
-    enableEmail: true,
-    emailProvider: 'smtp',
-    smtpHost: 'smtp.example.com',
-    smtpPort: 587,
-    smtpUser: 'noreply@example.com',
-    smtpFrom: 'noreply@example.com',
-    enableWebhook: true,
-    webhookUrl: 'https://webhook.example.com/notify',
-  },
-  storage: {
-    provider: 'aliyun-oss',
-    region: 'cn-hangzhou',
-    bucket: 'agent-platform',
-    maxFileSize: 104857600,
-    allowedFileTypes: ['.pdf', '.docx', '.txt', '.md'],
-  },
-  model: {
-    defaultProvider: 'openai',
-    defaultModel: 'gpt-3.5-turbo',
-    maxTokens: 4096,
-    temperature: 0.7,
-    timeout: 30000,
-  },
-  rateLimit: {
-    enableRateLimit: true,
-    defaultLimit: 100,
-    windowSize: 60,
-    enableIpWhitelist: false,
-    ipWhitelist: [],
-  },
+  systemName: '辰光Agent平台',
+  systemDescription: '企业级智能 Agent 管理平台',
+  defaultLanguage: 'zh-CN',
+  defaultModel: 'gpt-3.5-turbo',
+  defaultTemperature: 0.7,
+  defaultMaxTokens: 4096,
+  smtpServer: 'smtp.example.com',
+  smtpPort: 587,
+  senderEmail: 'noreply@example.com',
 };
 
 // 权限Mock数据

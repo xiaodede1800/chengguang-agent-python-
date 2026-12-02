@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Search, MessageSquare, Eye } from 'lucide-react';
+import { Search, Eye } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
@@ -35,7 +35,7 @@ export default function ConversationList() {
   const loadConversations = async () => {
     try {
       setLoading(true);
-      const params: any = { pageSize: 20 };
+      const params: Record<string, unknown> = { pageSize: 20 };
       if (search) params.search = search;
       if (status !== 'all') params.status = status;
       
@@ -62,7 +62,7 @@ export default function ConversationList() {
     return <Badge variant={variants[status]}>{labels[status]}</Badge>;
   };
 
-  const getSatisfactionBadge = (score?: number) => {
+  const getSatisfactionBadge = (score?: number | null) => {
     if (!score) return null;
     const variant = score >= 4 ? 'default' : score >= 3 ? 'secondary' : 'destructive';
     return <Badge variant={variant}>{score}分</Badge>;

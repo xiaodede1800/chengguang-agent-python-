@@ -15,7 +15,7 @@ import {
 import {
   Table, TableBody, TableCell, TableHead, TableHeader, TableRow,
 } from '@/components/ui/table';
-import { Upload, FileText, Trash2, Eye, RefreshCw, CheckCircle, AlertCircle, Loader2, Save, TestTube } from 'lucide-react';
+import { Upload, FileText, Trash2, Eye, RefreshCw, Loader2, Save, TestTube } from 'lucide-react';
 import { knowledgeService } from '@/services/knowledge';
 import type { KnowledgeBaseRead, DocumentRead, SegmentRead, KnowledgeBaseConfig } from '@/services/knowledge';
 import Pagination from '@/components/Pagination';

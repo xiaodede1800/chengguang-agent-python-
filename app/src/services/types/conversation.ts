@@ -3,12 +3,15 @@ export interface Conversation {
   agentId: string
   agentName: string
   userId: string
-  status: 'active' | 'completed' | 'error'
+  userName: string
+  status: 'active' | 'completed' | 'failed' | 'error'
   turnCount: number
-  totalTokens: number
-  totalCost: number
-  totalDuration: number
-  satisfaction?: 'positive' | 'negative' | null
+  tokenUsage: number
+  cost: number
+  duration: number
+  satisfaction?: number | null
+  errorMessage?: string
+  tags?: string[]
   startedAt: string
   endedAt?: string
 }
@@ -20,9 +23,12 @@ export interface ConversationDetail extends Conversation {
 
 export interface ConversationTurn {
   id: string
+  conversationId?: string
   role: 'user' | 'assistant'
   content: string
   timestamp: string
+  tokenCount?: number
+  toolCalls?: unknown[]
   trace?: TurnTrace
 }
 
@@ -35,10 +41,37 @@ export interface TurnTrace {
 }
 
 export interface TraceStep {
-  type: 'receive' | 'retrieval' | 'tool_call' | 'prompt_build' | 'llm_call' | 'response'
+  id: string
+  turnId?: string
+  type:
+    | 'receive'
+    | 'retrieval'
+    | 'tool_call'
+    | 'prompt_build'
+    | 'llm_call'
+    | 'response'
+    | 'llm'
+    | 'tool'
   name: string
+  input?: unknown
+  output?: unknown
+  startTime?: string
+  endTime?: string
   duration: number
-  detail: Record<string, unknown>
+  tokenUsage?: {
+    prompt: number
+    completion: number
+    total: number
+  }
+  metadata?: {
+    knowledgeBaseId?: string
+    topK?: number
+    toolId?: string
+    toolName?: string
+    [key: string]: unknown
+  }
+  status?: 'success' | 'failed' | 'error' | string
+  detail?: Record<string, unknown>
 }
 
 export interface ConversationAnnotation {

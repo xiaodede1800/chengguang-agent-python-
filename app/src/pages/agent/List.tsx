@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
+import Can from '@/components/Can'
 import { Input } from '@/components/ui/input'
 import { Badge } from '@/components/ui/badge'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
@@ -90,9 +91,11 @@ export default function AgentList() {
           <h2 className="text-3xl font-bold tracking-tight">Agent管理</h2>
           <p className="text-muted-foreground">创建和管理智能Agent</p>
         </div>
-        <Button onClick={() => navigate('/agents/create')}>
-          <Plus className="mr-2 h-4 w-4" />新建Agent
-        </Button>
+        <Can code="agent:create">
+          <Button onClick={() => navigate('/agents/create')}>
+            <Plus className="mr-2 h-4 w-4" />新建Agent
+          </Button>
+        </Can>
       </div>
 
       <div className="grid gap-4 md:grid-cols-3">

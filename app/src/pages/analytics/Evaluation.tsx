@@ -37,7 +37,7 @@ export default function AnalyticsEvaluation() {
     return <div className="p-6">加载中...</div>;
   }
 
-  const getTrendIcon = (trend: string) => {
+  const getTrendIcon = (trend?: string) => {
     if (trend === 'up') return <TrendingUp className="h-4 w-4 text-green-500" />;
     if (trend === 'down') return <TrendingDown className="h-4 w-4 text-red-500" />;
     return <Minus className="h-4 w-4 text-gray-500" />;
@@ -209,8 +209,8 @@ export default function AnalyticsEvaluation() {
                   </TableCell>
                   <TableCell>{agent.evaluations.toLocaleString()}</TableCell>
                   <TableCell>
-                    <Badge variant={agent.needsOptimization > 10 ? 'destructive' : 'secondary'}>
-                      {agent.needsOptimization}
+                    <Badge variant={(agent.needsOptimization ?? 0) > 10 ? 'destructive' : 'secondary'}>
+                      {agent.needsOptimization ?? 0}
                     </Badge>
                   </TableCell>
                   <TableCell>{getTrendIcon(agent.trend)}</TableCell>

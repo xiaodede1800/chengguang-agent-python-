@@ -83,7 +83,7 @@ export default function ModelProviders() {
     try {
       await modelService.testProviderConnection(id);
       alert('连接测试成功');
-    } catch (error) {
+    } catch {
       alert('连接测试失败');
     } finally {
       setTestingId(null);

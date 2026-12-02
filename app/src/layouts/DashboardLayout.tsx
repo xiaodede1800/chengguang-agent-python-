@@ -1,21 +1,14 @@
 import { Outlet, Link, useLocation, useNavigate } from 'react-router-dom'
-import { 
-  Bot, 
-  Settings, 
-  Database, 
-  FileText, 
-  LayoutDashboard, 
-  Brain, 
-  Wrench, 
-  MessageSquare, 
-  BarChart3,
+import {
+  Bot,
+  Settings,
   ChevronRight,
   ChevronDown,
   User,
   LogOut,
   Home
 } from 'lucide-react'
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
+import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -25,32 +18,17 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
 import { useState } from 'react'
+import { filterMenuItems, platformMenuItems, systemMenuItems } from '@/lib/navigation'
+import { usePermissions } from '@/contexts/usePermissions'
 
 export default function DashboardLayout() {
   const location = useLocation()
   const navigate = useNavigate()
   const [systemMenuOpen, setSystemMenuOpen] = useState(false)
+  const { me, loading, hasPermission } = usePermissions()
 
-  const menuItems = [
-    { path: '/', icon: LayoutDashboard, label: '工作台' },
-    { path: '/agents', icon: Bot, label: 'Agent管理' },
-    { path: '/models', icon: Brain, label: '模型管理' },
-    { path: '/prompts', icon: FileText, label: 'Prompt管理' },
-    { path: '/knowledge', icon: Database, label: '知识库' },
-    { path: '/tools', icon: Wrench, label: '工具管理' },
-    { path: '/conversations', icon: MessageSquare, label: '对话日志' },
-    { path: '/analytics', icon: BarChart3, label: '数据统计' },
-  ]
-
-  const systemMenuItems = [
-    { path: '/system/users', label: '用户管理' },
-    { path: '/system/roles', label: '角色管理' },
-    { path: '/system/permissions', label: '权限管理' },
-    { path: '/system/api-keys', label: 'API密钥' },
-    { path: '/system/audit', label: '审计日志' },
-    { path: '/system/alerts', label: '告警规则' },
-    { path: '/system/settings', label: '系统配置' },
-  ]
+  const visibleMenuItems = filterMenuItems(platformMenuItems, hasPermission)
+  const visibleSystemItems = filterMenuItems(systemMenuItems, hasPermission)
 
   const isSystemPath = location.pathname.startsWith('/system')
 
@@ -62,7 +40,7 @@ export default function DashboardLayout() {
     let currentPath = ''
     paths.forEach((path, index) => {
       currentPath += `/${path}`
-      const menuItem = menuItems.find(item => item.path === currentPath)
+      const menuItem = platformMenuItems.find(item => item.path === currentPath)
       const systemItem = systemMenuItems.find(item => item.path === currentPath)
       
       if (menuItem) {
@@ -104,7 +82,7 @@ export default function DashboardLayout() {
         <nav className="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
           <div className="text-xs font-semibold text-gray-400 px-3 mb-2">平台功能</div>
           
-          {menuItems.map((item) => {
+          {visibleMenuItems.map((item) => {
             const Icon = item.icon
             const isActive = location.pathname === item.path || 
               (item.path !== '/' && location.pathname.startsWith(item.path))
@@ -130,6 +108,7 @@ export default function DashboardLayout() {
           })}
           
           {/* System Menu with Submenu */}
+          {visibleSystemItems.length > 0 && (
           <div className="pt-4">
             <div className="text-xs font-semibold text-gray-400 px-3 mb-2">系统设置</div>
             <div>
@@ -157,7 +136,7 @@ export default function DashboardLayout() {
               
               {systemMenuOpen && (
                 <div className="mt-1 ml-8 space-y-1">
-                  {systemMenuItems.map((item) => {
+                  {visibleSystemItems.map((item) => {
                     const isActive = location.pathname === item.path
                     return (
                       <Link key={item.path} to={item.path}>
@@ -179,6 +158,7 @@ export default function DashboardLayout() {
               )}
             </div>
           </div>
+          )}
         </nav>
 
         {/* User Area at Bottom */}
@@ -187,14 +167,17 @@ export default function DashboardLayout() {
             <DropdownMenuTrigger asChild>
               <div className="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-gray-100 cursor-pointer transition-all">
                 <Avatar className="h-9 w-9 border-2 border-gray-200">
-                  <AvatarImage src="https://api.dicebear.com/7.x/avataaars/svg?seed=admin" />
                   <AvatarFallback className="bg-gradient-to-br from-blue-500 to-purple-600 text-white">
-                    管
+                    {loading ? '…' : (me?.username?.slice(0, 1).toUpperCase() || '管')}
                   </AvatarFallback>
                 </Avatar>
                 <div className="flex-1 min-w-0">
-                  <div className="text-sm font-medium text-gray-900 truncate">管理员</div>
-                  <div className="text-xs text-gray-500 truncate">admin@example.com</div>
+                  <div className="text-sm font-medium text-gray-900 truncate">
+                    {loading ? '加载中...' : (me?.username || '管理员')}
+                  </div>
+                  <div className="text-xs text-gray-500 truncate">
+                    {loading ? '正在获取权限' : (me?.roles?.[0]?.name || '已登录')}
+                  </div>
                 </div>
                 <ChevronRight className="h-4 w-4 text-gray-400" />
               </div>
