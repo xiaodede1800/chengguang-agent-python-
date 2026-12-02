@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <title>用户与权限 · 辰光</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body data-page="index">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="app">
+    <aside id="rail-root" class="rail" aria-label="侧边导航"></aside>
+    <div class="main">
+      <header id="topbar-root" class="topbar"></header>
+      <main id="main" class="content">
+        <div class="page-head reveal">
+          <div>
+            <h1 class="page-title">用户与权限</h1>
+            <p class="page-sub">管理账号、角色与访问边界。新账号默认继承 visitor 角色，权限在下一次请求立即生效。</p>
+          </div>
+          <div class="page-actions">
+            <a class="btn btn-ghost" href="roles.html" data-roles-link>查看角色</a>
+            <a class="btn btn-primary" href="user-create.html" data-permission="user:create">新建用户</a>
+          </div>
+        </div>
+
+        <div id="view-banner" aria-live="polite"></div>
+
+        <section class="panel strata reveal" style="--i:1" aria-labelledby="strata-title">
+          <div class="strata-head">
+            <h2 id="strata-title" class="strata-title">角色构成</h2>
+            <span id="strata-total" class="strata-total"></span>
+          </div>
+          <div id="strata-bar" class="strata-bar" role="group" aria-label="按角色筛选用户"></div>
+          <div id="strata-legend" class="strata-legend"></div>
+        </section>
+
+        <section class="panel roster reveal" style="--i:2" aria-labelledby="roster-title">
+          <div class="toolbar">
+            <h2 id="roster-title" class="sr-only">用户账号列表</h2>
+            <label class="sr-only" for="role-filter">按角色筛选</label>
+            <select id="role-filter" class="select">
+              <option value="all">全部角色</option>
+              <option value="admin">管理员</option>
+              <option value="operator">运营人员</option>
+              <option value="visitor">访客</option>
+            </select>
+            <label class="sr-only" for="status-filter">按状态筛选</label>
+            <select id="status-filter" class="select">
+              <option value="all">全部状态</option>
+              <option value="active">启用</option>
+              <option value="inactive">已停用</option>
+            </select>
+            <button id="clear-filters" class="btn btn-ghost btn-sm" type="button">清除筛选</button>
+            <span class="spacer"></span>
+            <span id="result-count" class="result-count"></span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <caption class="sr-only">用户账号列表，包含姓名、角色、状态、最后登录与创建时间</caption>
+              <thead>
+                <tr>
+                  <th scope="col">用户</th>
+                  <th scope="col">角色</th>
+                  <th scope="col">状态</th>
+                  <th scope="col" class="col-last">最后登录</th>
+                  <th scope="col" class="col-created">创建时间</th>
+                  <th scope="col" style="text-align:right">操作</th>
+                </tr>
+              </thead>
+              <tbody id="user-rows"></tbody>
+            </table>
+          </div>
+          <div class="pagination">
+            <span id="page-info"></span>
+            <div id="page-btns" class="page-btns"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <noscript><p style="padding:24px">本原型需要启用 JavaScript 才能展示 Mock 数据与页面跳转。</p></noscript>
+  <script src="assets/data.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

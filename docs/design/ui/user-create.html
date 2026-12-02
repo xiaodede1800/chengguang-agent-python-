@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <title>新建用户 · 辰光</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body data-page="create">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="app">
+    <aside id="rail-root" class="rail" aria-label="侧边导航"></aside>
+    <div class="main">
+      <header id="topbar-root" class="topbar"></header>
+      <main id="main" class="content">
+        <div class="page-head reveal">
+          <div>
+            <h1 class="page-title">新建用户</h1>
+            <p class="page-sub">创建账号并确定初始角色。不指定角色时，系统会分配默认角色 visitor。</p>
+          </div>
+          <div class="page-actions">
+            <a class="btn btn-ghost" href="index.html" id="create-back">返回列表</a>
+          </div>
+        </div>
+
+        <div class="form-layout">
+          <form id="create-form" class="panel form-panel reveal" style="--i:1" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="username">用户名</label>
+                <input id="username" name="username" class="input" type="text" autocomplete="off" placeholder="例如 chenyanzhou" required>
+                <span class="hint">3–24 位字母、数字、点、下划线或短横线；会作为列表显示名。</span>
+                <span id="username-error" class="error-text" aria-live="polite"></span>
+              </div>
+              <div class="field">
+                <label for="email">邮箱</label>
+                <input id="email" name="email" class="input" type="email" autocomplete="off" placeholder="name@chenguang.ai" required>
+                <span class="hint">用于登录通知与账号识别，必须唯一。</span>
+                <span id="email-error" class="error-text" aria-live="polite"></span>
+              </div>
+              <div class="field full">
+                <label for="password">初始密码</label>
+                <input id="password" name="password" class="input" type="password" autocomplete="new-password" placeholder="至少 6 位" required>
+                <span class="hint">创建后请通过安全渠道告知用户，并提醒其尽快修改。</span>
+                <span id="password-error" class="error-text" aria-live="polite"></span>
+              </div>
+
+              <div class="field full">
+                <span style="font-size:12.5px;color:var(--muted)">角色分配</span>
+                <div class="radio-grid">
+                  <label class="radio-card">
+                    <input type="radio" name="role-strategy" value="default" checked>
+                    <strong>使用默认角色</strong>
+                    <span>系统配置，当前为 visitor</span>
+                  </label>
+                  <label class="radio-card">
+                    <input type="radio" name="role-strategy" value="specified">
+                    <strong>指定角色</strong>
+                    <span>至少选择一个；需要 user:assign 权限</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="field full" id="role-picker-wrap" hidden>
+                <span style="font-size:12.5px;color:var(--muted)">选择初始角色</span>
+                <div class="role-picker">
+                  <label class="role-option" style="--opt-color:var(--amber);--opt-soft:var(--amber-soft)">
+                    <input type="checkbox" name="roles" value="admin">
+                    <strong>管理员</strong>
+                    <span>admin，53 项权限</span>
+                  </label>
+                  <label class="role-option" style="--opt-color:var(--mint);--opt-soft:var(--mint-soft)">
+                    <input type="checkbox" name="roles" value="operator">
+                    <strong>运营人员</strong>
+                    <span>operator，30 项权限</span>
+                  </label>
+                  <label class="role-option" style="--opt-color:var(--slate);--opt-soft:var(--slate-soft)">
+                    <input type="checkbox" name="roles" value="visitor" checked>
+                    <strong>访客</strong>
+                    <span>visitor，6 项权限</span>
+                  </label>
+                </div>
+                <span class="hint">仅超级管理员可以分配 admin 角色。</span>
+                <span id="roles-error" class="error-text" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <a class="btn btn-ghost" href="index.html">取消</a>
+              <span class="spacer"></span>
+              <button class="btn btn-primary" type="submit" data-submit>创建用户</button>
+            </div>
+          </form>
+
+          <aside class="panel section reveal" style="--i:2" aria-labelledby="create-steps-title">
+            <div class="section-head">
+              <h2 id="create-steps-title" class="section-title">创建后会怎样</h2>
+            </div>
+            <ol class="steps">
+              <li><strong>账号立即启用</strong>新用户可以用用户名与初始密码登录，最后登录时间显示为“尚未登录”。</li>
+              <li><strong>继承默认角色</strong>未指定角色时获得 visitor；指定角色时不继承默认角色。</li>
+              <li><strong>权限即时计算</strong>角色变更后的下一次请求就会按新权限判定，不需要重新登录。</li>
+            </ol>
+            <div class="note-panel" style="margin-top:18px">
+              <strong>权限提示</strong><br>
+              新建用户需要 <span class="chip-code">user:create</span>；携带指定角色还需要 <span class="chip-code">user:assign</span>。
+              admin 角色包含受保护权限，仅超级管理员可以分配。
+            </div>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+  <noscript><p style="padding:24px">本原型需要启用 JavaScript 才能展示 Mock 数据与页面跳转。</p></noscript>
+  <script src="assets/data.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

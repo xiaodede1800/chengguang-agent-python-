@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <title>角色与权限 · 辰光</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body data-page="roles">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="app">
+    <aside id="rail-root" class="rail" aria-label="侧边导航"></aside>
+    <div class="main">
+      <header id="topbar-root" class="topbar"></header>
+      <main id="main" class="content">
+        <div class="page-head reveal">
+          <div>
+            <h1 class="page-title">角色与权限</h1>
+            <p class="page-sub">三个内置角色定义了账号的访问边界。本期角色没有启用或停用状态，内置角色不可删除。</p>
+          </div>
+          <div class="page-actions">
+            <a class="btn btn-ghost" href="index.html" id="roles-back">返回用户管理</a>
+          </div>
+        </div>
+
+        <div class="role-grid reveal" id="role-tiles" style="--i:1"></div>
+
+        <section class="panel section reveal" id="permissions" style="--i:2" aria-labelledby="matrix-title">
+          <div class="section-head">
+            <h2 id="matrix-title" class="section-title">权限矩阵</h2>
+            <span class="section-note">代表性子集，完整清单见权限目录</span>
+          </div>
+          <div class="table-wrap">
+            <table class="matrix">
+              <caption class="sr-only">管理员、运营人员与访客的代表性权限对照</caption>
+              <thead>
+                <tr>
+                  <th scope="col">权限</th>
+                  <th scope="col">管理员</th>
+                  <th scope="col">运营人员</th>
+                  <th scope="col">访客</th>
+                </tr>
+              </thead>
+              <tbody id="permission-matrix"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <div class="note-panel reveal" style="--i:3">
+          <strong>默认角色</strong><br>
+          新账号未指定角色时自动获得 visitor。修改系统配置只影响之后新建的账号，不回溯已有用户。默认角色不能被删除，必须先更换默认角色。
+        </div>
+      </main>
+    </div>
+  </div>
+  <noscript><p style="padding:24px">本原型需要启用 JavaScript 才能展示 Mock 数据与页面跳转。</p></noscript>
+  <script src="assets/data.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

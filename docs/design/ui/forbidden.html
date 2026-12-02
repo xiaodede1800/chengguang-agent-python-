@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <title>没有访问权限 · 辰光</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body data-page="forbidden">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="app">
+    <aside id="rail-root" class="rail" aria-label="侧边导航"></aside>
+    <div class="main">
+      <header id="topbar-root" class="topbar"></header>
+      <main id="main" class="content">
+        <div class="center-page">
+          <section class="panel lock-panel reveal" aria-labelledby="forbidden-title">
+            <div class="lock-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+              </svg>
+            </div>
+            <div class="big-code" aria-hidden="true">403</div>
+            <h1 id="forbidden-title">没有访问权限</h1>
+            <p id="forbidden-message"></p>
+            <div class="reason-chip"><span id="reason-code" class="chip-code"></span></div>
+            <div class="lock-actions">
+              <button id="switch-admin" class="btn btn-primary" type="button">切换为管理员视角</button>
+              <a id="back-workspace" class="btn btn-ghost" href="placeholder.html?module=工作台">返回工作台</a>
+            </div>
+            <p class="view-note" id="view-note"></p>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+  <noscript><p style="padding:24px">本原型需要启用 JavaScript 才能展示 Mock 数据与页面跳转。</p></noscript>
+  <script src="assets/data.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
